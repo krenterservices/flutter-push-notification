@@ -1,0 +1,8 @@
+{
+  "title": "¡Hola Mundo! {count}",
+  "buttonPressedMessage": "Has pulsado el botón muchas veces:{count}",
+  "helloWorld": "¡Hola Mundo!",
+  "@helloWorld": {
+    "description": "The conventional newborn programmer greeting"
+  }
+}

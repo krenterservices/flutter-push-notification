@@ -1,0 +1,8 @@
+{
+  "title": "Push Notification {count}",
+  "buttonPressedMessage": "You have pushed the button this many times:{count}",
+  "helloWorld": "Hello World!",
+  "@helloWorld": {
+    "description": "The conventional newborn programmer greeting"
+  }
+}
