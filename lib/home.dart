@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'app_bar.dart';
-import 'drawer.dart';
+import 'widgets/homepage/app_bar.dart';
+import 'widgets/homepage/drawer.dart';
 import 'l10n/destination/app_localizations.dart';
 
 class MyHomePage extends StatefulWidget {
