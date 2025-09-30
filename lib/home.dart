@@ -1,5 +1,8 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 
+import 'firebase_options.dart';
 import 'widgets/homepage/app_bar.dart';
 import 'widgets/homepage/drawer.dart';
 import 'l10n/destination/app_localizations.dart';
@@ -19,6 +22,41 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
 
   int _childCounter = 0;
+  String? token;
+
+  @override
+  void initState() {
+    super.initState();
+    _initFCM();
+  }
+
+  void _initFCM() async {
+    await Firebase.initializeApp(name: 'KRenterFireStore', options: DefaultFirebaseOptions.currentPlatform).catchError((error) {
+      print(" Firebase.initializeApp| error: $error");
+      return error;
+    });
+    FirebaseMessaging messaging = FirebaseMessaging.instance;
+
+    // Request permission (Android 13+ requires runtime permission for notifications)
+    await messaging.requestPermission();
+
+    // Get device token
+    String? fcmToken = await messaging.getToken();
+    print("FCM Token: $fcmToken");
+    setState(() {
+      token = fcmToken;
+    });
+
+    // Foreground message listener
+    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+      print("Received message: ${message.notification?.title}");
+    });
+
+    // When app is opened via notification
+    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+      print("Notification clicked!");
+    });
+  }
 
   void _incrementChildCounter() {
     setState(() {
