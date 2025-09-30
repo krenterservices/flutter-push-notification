@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 enum MenuItem { itemOne, itemTwo, itemThree }
 
-AppBar appBar(BuildContext context, String title) {
+AppBar appBar(BuildContext context, String title, final dynamic onChangeLocale) {
   return AppBar(
     // TRY THIS: Try changing the color here to a specific color (to
     // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
@@ -32,12 +32,15 @@ AppBar appBar(BuildContext context, String title) {
           // Handle the selection of a menu item
           switch (result) {
             case MenuItem.itemOne:
+              onChangeLocale('es');
               print('Item One selected');
               break;
             case MenuItem.itemTwo:
+              onChangeLocale('pt');
               print('Item Two selected');
               break;
             case MenuItem.itemThree:
+              onChangeLocale('or');
               print('Item Three selected');
               break;
           }
@@ -45,15 +48,15 @@ AppBar appBar(BuildContext context, String title) {
         itemBuilder: (BuildContext context) => <PopupMenuEntry<MenuItem>>[
           const PopupMenuItem<MenuItem>(
             value: MenuItem.itemOne,
-            child: Text('Option 1'),
+            child: Text('Spinish'),
           ),
           const PopupMenuItem<MenuItem>(
             value: MenuItem.itemTwo,
-            child: Text('Option 2'),
+            child: Text('Partugese'),
           ),
           const PopupMenuItem<MenuItem>(
             value: MenuItem.itemThree,
-            child: Text('Option 3'),
+            child: Text('Oriya'),
           ),
         ],
       ),
